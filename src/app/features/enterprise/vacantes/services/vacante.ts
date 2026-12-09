@@ -2,7 +2,7 @@ import { inject, Service, signal } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
 import { Observable, of, tap, delay, throwError, catchError } from 'rxjs'
 import { environment } from '../../../../../environments/environment'
-import { EstadoPostulacion, PostulacionResponseDTO, VacanteRequestDTO, VacanteResponseDTO } from '../models/vacante.models'
+import { EstadoPostulacion, PostulacionResponseDTO, VacanteRecomendadaDTO, VacanteRequestDTO, VacanteResponseDTO } from '../models/vacante.models'
 
 @Service()
 export class VacanteService {
@@ -187,6 +187,16 @@ export class VacanteService {
           error: () => this.isMutating.set(false)
         })
       )
+  }
+
+  // RF36: vacantes sugeridas por coincidencia de habilidades (GET /api/v1/vacantes/recomendadas)
+  getRecomendadas(limite = 4): Observable<VacanteRecomendadaDTO[]> {
+    return this.client.get<VacanteRecomendadaDTO[]>(`${this.API_URL}/recomendadas`, { params: { limite } })
+  }
+
+  // RF38: postulantes de una vacante en CSV (GET /api/v1/vacantes/{id}/postulaciones/export)
+  exportarPostulantesCsv(vacanteId: number): Observable<Blob> {
+    return this.client.get(`${this.API_URL}/${vacanteId}/postulaciones/export`, { responseType: 'blob' })
   }
 
   // Descargar CV de un postulante en formato binario PDF

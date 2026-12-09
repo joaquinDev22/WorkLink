@@ -22,6 +22,14 @@ export interface VacanteRequestDTO {
 }
 
 // GET /api/v1/vacantes, GET /api/v1/vacantes/me y GET /api/v1/vacantes/{id}
+// RF36: GET /api/v1/vacantes/recomendadas
+export interface VacanteRecomendadaDTO {
+  vacante: VacanteResponseDTO
+  porcentajeMatch: number
+  habilidadesCoincidentes: string[]
+  habilidadesFaltantes: string[]
+}
+
 export interface VacanteResponseDTO {
   vacanteId: number
   uuid: string
