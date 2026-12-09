@@ -30,6 +30,7 @@ export class Navbar {
         { label: 'Explorar Proyectos', route: '/freelance/proyectos' },
         { label: 'Mis Proyectos/Hitos', route: '/freelance/mis-trabajos' },
         { label: 'Mis Finanzas', route: '/freelance/finanzas' },
+        { label: 'Guardados', route: '/guardados' },
       ]
     }
 
@@ -38,6 +39,7 @@ export class Navbar {
         { label: 'Explorar Vacantes', route: '/enterprise/catalogo' },
         { label: 'Mis Postulaciones', route: '/enterprise/mis-postulaciones' },
         { label: 'Mis Entrevistas', route: '/enterprise/entrevistas' },
+        { label: 'Guardados', route: '/guardados' },
       ]
     }
 

@@ -47,6 +47,18 @@ export const routes: Routes = [
         loadChildren: () => import('./features/perfiles/perfiles.routes').then(m => m.routes)
       },
       {
+        // RF37: vacantes y proyectos guardados
+        path: 'guardados',
+        canActivate: [roleGuard],
+        data: { roles: ['POSTULANTE', 'FREELANCER'] },
+        loadComponent: () => import('./features/guardados/pages/mis-guardados/mis-guardados').then(m => m.MisGuardados)
+      },
+      {
+        // RF35: historial completo de notificaciones
+        path: 'notificaciones',
+        loadComponent: () => import('./features/notificaciones/pages/mis-notificaciones/mis-notificaciones').then(m => m.MisNotificaciones)
+      },
+      {
         path: 'perfil',
         redirectTo: 'perfiles/mi-perfil',
         pathMatch: 'full'

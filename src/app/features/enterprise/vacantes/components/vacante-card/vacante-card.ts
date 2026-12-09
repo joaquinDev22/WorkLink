@@ -2,9 +2,10 @@ import { Component, computed, inject, input, output } from '@angular/core'
 import { RouterLink } from '@angular/router'
 import { VacanteResponseDTO } from '../../models/vacante.models'
 import { Auth } from '../../../../../core/auth/services/auth'
+import { GuardarButton } from '../../../../../shared/components/guardar-button/guardar-button'
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, GuardarButton],
   selector: 'app-vacante-card',
   styleUrl: './vacante-card.css',
   templateUrl: './vacante-card.html'

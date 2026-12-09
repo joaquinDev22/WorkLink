@@ -18,10 +18,11 @@ import {
   formatFechaProyecto
 } from '../../../proyecto-gestion/models/proyecto.models'
 import { Paginator } from '../../../../../shared/components/paginator/paginator'
+import { GuardarButton } from '../../../../../shared/components/guardar-button/guardar-button'
 import { formatMontoMoneda } from '../../../checkout-mercadopago/models/mercadopago.models'
 
 @Component({
-  imports: [RouterLink, NgTemplateOutlet, Paginator],
+  imports: [RouterLink, NgTemplateOutlet, Paginator, GuardarButton],
   selector: 'app-proyecto-list',
   styleUrl: './proyecto-list.css',
   templateUrl: './proyecto-list.html',
