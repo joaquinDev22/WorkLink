@@ -1,0 +1,60 @@
+name: CI - WorkLink Front
+
+on:
+  push:
+    branches: [master, "feature/**"]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trazabilidad:
+    name: Trazabilidad Git-Jira (claves WL-XX)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verificar clave Jira en titulo del PR y en cada commit
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          fallas=0
+          if ! printf '%s' "$PR_TITLE" | grep -Eq 'WL-[0-9]+'; then
+            echo "::error::El titulo del PR no referencia una clave de Jira WL-XX"; fallas=1
+          fi
+          while IFS= read -r linea; do
+            if ! printf '%s' "$linea" | grep -Eq 'WL-[0-9]+'; then
+              echo "::error::Commit sin clave de Jira: $linea"; fallas=1
+            fi
+          done <<< "$(git log --no-merges --format='%h %s' "$BASE_SHA..$HEAD_SHA")"
+          exit $fallas
+
+  build-test:
+    name: Tests (Vitest) y build de produccion
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tests unitarios
+        run: npx ng test --watch=false
+
+      - name: Build de produccion
+        run: npx ng build --configuration production
+
+      # El deploy lo realiza Vercel mediante su integracion con GitHub (vercel.json).
