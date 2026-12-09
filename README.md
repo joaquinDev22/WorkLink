@@ -73,6 +73,12 @@ Desarrollada para la cátedra de **Programación 4**, la aplicación prioriza un
 - **Gestión de Vacantes:** Creación, edición y publicación de avisos laborales formales.
 - **Agenda de Entrevistas:** Calendario interactivo para coordinar citas entre postulantes y reclutadores.
 
+### ⭐ 5. Requisitos adicionales del TFI (RF35–RF38)
+- **RF35 – Notificaciones in-app:** campana en el header con contador de no leídas (refresco cada 30 s), menú con las últimas 8 y página `/notificaciones` con el historial.
+- **RF36 – Vacantes recomendadas:** sección "Recomendadas para vos" en el catálogo, con el % de coincidencia y las habilidades que coinciden.
+- **RF37 – Guardados:** botón de marcador en tarjetas de vacantes y proyectos; página `/guardados` (postulantes y freelancers).
+- **RF38 – Exportar postulantes a CSV:** botón en el listado de vacantes de la empresa/reclutador.
+
 ---
 
 ## 👥 Matriz de Roles y Accesos
@@ -228,6 +234,10 @@ Abre tu navegador en `http://localhost:4200/`.
   ```bash
   npm test
   ```
+
+- **Integración continua:** `.github/workflows/ci.yml` ejecuta en cada push y pull request `npm ci`, `ng test --watch=false` y `ng build --configuration production` (Node 24). El deploy a producción lo realiza Vercel mediante su integración con GitHub.
+
+- **Backend local (opcional):** crear `src/environments/environment.local.ts` (ignorado por git) apuntando a `http://localhost:8080/api/v1` y ejecutar `npx ng serve --configuration local`.
 
 ---
 
