@@ -6,12 +6,13 @@ import gsap from 'gsap'
 import { VacanteCard } from '../../components/vacante-card/vacante-card'
 import { PostulacionModal } from '../../components/postulacion-modal/postulacion-modal'
 import { VacanteService } from '../../services/vacante'
-import { ModalidadTrabajo, PostulacionResponseDTO, VacanteResponseDTO } from '../../models/vacante.models'
+import { ModalidadTrabajo, PostulacionResponseDTO, VacanteRecomendadaDTO, VacanteResponseDTO } from '../../models/vacante.models'
+import { RouterLink } from '@angular/router'
 import { Auth } from '../../../../../core/auth/services/auth'
 import { Paginator } from '../../../../../shared/components/paginator/paginator'
 
 @Component({
-  imports: [VacanteCard, PostulacionModal, Paginator],
+  imports: [VacanteCard, PostulacionModal, Paginator, RouterLink],
   selector: 'app-vacante-catalogo',
   styleUrl: './vacante-catalogo.css',
   templateUrl: './vacante-catalogo.html'
@@ -46,6 +47,10 @@ export class VacanteCatalogo implements OnInit, OnDestroy {
   readonly selectedTag = signal<string | null>(null)
   readonly itemsPorPagina = 8
   readonly paginaActual = signal<number>(1)
+
+  // RF36: vacantes sugeridas por coincidencia de habilidades
+  readonly recomendadas = signal<VacanteRecomendadaDTO[]>([])
+  readonly recomendacionesCargadas = signal(false)
 
   // Control del modal de postulación
   readonly isModalOpen = signal<boolean>(false)
@@ -125,6 +130,18 @@ export class VacanteCatalogo implements OnInit, OnDestroy {
 
     // Carga inicial del feed de vacantes
     this.vacanteService.getCatalogoVacantes().subscribe()
+    this.cargarRecomendadas()
+  }
+
+  private cargarRecomendadas(): void {
+    if (!this.puedePostular()) return
+    this.vacanteService.getRecomendadas().subscribe({
+      next: (data) => {
+        this.recomendadas.set(data ?? [])
+        this.recomendacionesCargadas.set(true)
+      },
+      error: () => this.recomendacionesCargadas.set(false)   // es un extra: si falla, no se muestra la sección
+    })
   }
 
   onSearchInput(event: Event): void {
@@ -172,6 +189,8 @@ export class VacanteCatalogo implements OnInit, OnDestroy {
 
   onPostulacionExitosa(nueva: PostulacionResponseDTO): void {
     this.cerrarModalPostulacion()
+    // Una vez postulado, la vacante deja de recomendarse
+    this.recomendadas.update((lista) => lista.filter((r) => r.vacante.vacanteId !== nueva.vacanteId))
     this.toastMessage.set(`Te postulaste a "${nueva.puestoVacante}".`)
     setTimeout(() => {
       this.toastMessage.set(null)

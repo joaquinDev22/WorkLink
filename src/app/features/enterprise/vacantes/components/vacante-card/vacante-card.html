@@ -88,6 +88,7 @@
     </div>
 
     <div class="flex items-center gap-2.5 shrink-0">
+      <app-guardar-button tipo="vacantes" [itemId]="vacante().vacanteId" />
       <a
         [routerLink]="['/enterprise/vacante', vacante().vacanteId]"
         class="btn-tactile-secondary px-4 py-2 min-h-[42px] text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"

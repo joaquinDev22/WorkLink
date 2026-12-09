@@ -1,0 +1,49 @@
+<div class="relative inline-flex">
+  <button
+    type="button"
+    (click)="alternar()"
+    [attr.aria-expanded]="abierto()"
+    aria-haspopup="true"
+    [attr.aria-label]="centro.noLeidas() > 0 ? 'Notificaciones: ' + centro.noLeidas() + ' sin leer' : 'Notificaciones'"
+    class="relative flex justify-center items-center w-11 h-11 rounded-full text-white bg-white/10 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-95 transition-[transform,background-color] duration-150 cursor-pointer">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+    </svg>
+    @if (centro.noLeidas() > 0) {
+      <span class="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-brand-indigo tabular-nums">
+        {{ centro.noLeidas() > 99 ? '99+' : centro.noLeidas() }}
+      </span>
+    }
+  </button>
+
+  @if (abierto()) {
+    <div class="fixed inset-0 z-40" (click)="cerrar()"></div>
+    <div class="absolute right-0 top-full mt-3 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white text-slate-800 rounded-3xl shadow-2xl border border-slate-200/90 z-50 animate-popover-in overflow-hidden" role="dialog" aria-label="Notificaciones">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+        <h2 class="text-sm font-bold text-slate-900">Notificaciones</h2>
+        @if (centro.noLeidas() > 0) {
+          <button type="button" (click)="marcarTodas()" class="text-xs font-semibold text-brand-indigo hover:underline">Marcar todas como leídas</button>
+        }
+      </div>
+
+      <ul class="max-h-96 overflow-y-auto divide-y divide-slate-100">
+        @for (n of centro.lista(); track n.id) {
+          <li>
+            <button type="button" (click)="abrir(n)" class="w-full text-left px-5 py-3 flex gap-3 hover:bg-slate-50 transition-colors" [class.bg-indigo-50/40]="!n.leida">
+              <span class="mt-1.5 w-2 h-2 rounded-full shrink-0" [class.bg-brand-indigo]="!n.leida" [class.bg-transparent]="n.leida" aria-hidden="true"></span>
+              <span class="min-w-0 space-y-0.5">
+                <span class="block text-xs font-bold text-slate-900">{{ n.titulo }}</span>
+                <span class="block text-xs text-slate-600 leading-snug">{{ n.mensaje }}</span>
+                <span class="block text-[11px] text-slate-400">{{ hace(n.fechaCreacion) }}</span>
+              </span>
+            </button>
+          </li>
+        } @empty {
+          <li class="px-5 py-8 text-center text-xs text-slate-500">No tenés notificaciones por ahora.</li>
+        }
+      </ul>
+
+      <a routerLink="/notificaciones" (click)="cerrar()" class="block text-center text-xs font-semibold text-brand-indigo py-3 border-t border-slate-100 hover:bg-slate-50">Ver todas</a>
+    </div>
+  }
+</div>

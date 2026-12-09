@@ -48,6 +48,8 @@ export class Sidebar {
         { label: 'Explorar Proyectos', route: '/freelance/proyectos' },
         { label: 'Mis Proyectos/Hitos', route: '/freelance/mis-trabajos' },
         { label: 'Mis Finanzas', route: '/freelance/finanzas' },
+        { label: 'Guardados', route: '/guardados' },
+        { label: 'Notificaciones', route: '/notificaciones' },
       ]
     }
 
@@ -57,6 +59,8 @@ export class Sidebar {
         { label: 'Explorar Vacantes', route: '/enterprise/catalogo' },
         { label: 'Mis Postulaciones', route: '/enterprise/mis-postulaciones' },
         { label: 'Mis Entrevistas', route: '/enterprise/entrevistas' },
+        { label: 'Guardados', route: '/guardados' },
+        { label: 'Notificaciones', route: '/notificaciones' },
       ]
     }
 
@@ -66,6 +70,7 @@ export class Sidebar {
         { label: 'Dashboard', route: '/enterprise/dashboard' },
         { label: 'Mis Vacantes', route: '/enterprise/vacantes' },
         { label: 'Recruiters', route: '/enterprise/recruiters' },
+        { label: 'Notificaciones', route: '/notificaciones' },
       ]
     }
     
@@ -75,6 +80,7 @@ export class Sidebar {
         { label: 'Vacantes Asignadas', route: '/enterprise/vacantes' },
         { label: 'Postulantes', route: '/enterprise/postulantes' },
         { label: 'Entrevistas', route: '/enterprise/entrevistas' },
+        { label: 'Notificaciones', route: '/notificaciones' },
       ]
     }
 
@@ -83,6 +89,7 @@ export class Sidebar {
         { label: 'Mi Perfil', route: '/perfiles/mi-perfil' },
         { label: 'Mis Proyectos', route: '/freelance/cliente-dashboard' },
         { label: 'Publicar Proyecto', route: '/freelance/nuevo-proyecto' },
+        { label: 'Notificaciones', route: '/notificaciones' },
       ]
     }
 

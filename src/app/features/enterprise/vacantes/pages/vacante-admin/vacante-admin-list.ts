@@ -7,6 +7,7 @@ import { VacanteResponseDTO } from '../../models/vacante.models'
 import { Auth } from '../../../../../core/auth/services/auth'
 import { RecruiterVinculacion } from '../../../recruiters/components/recruiter-vinculacion/recruiter-vinculacion'
 import { hoyISO } from '../../../../../core/utils/fechas'
+import { descargarBlob } from '../../../../../core/utils/descargar'
 
 @Component({
   selector: 'app-vacante-admin-list',
@@ -139,6 +140,21 @@ export class VacanteAdminList implements OnInit {
         this.mostrarToast('No se pudo eliminar la vacante. Intenta nuevamente.')
         this.vacanteToDelete.set(null)
       }
+    })
+  }
+
+  // RF38: descarga los postulantes de la vacante en CSV para Excel
+  readonly exportandoId = signal<number | null>(null)
+
+  exportarCsv(v: VacanteResponseDTO): void {
+    this.exportandoId.set(v.vacanteId)
+    this.vacanteService.exportarPostulantesCsv(v.vacanteId).subscribe({
+      next: (blob) => {
+        descargarBlob(blob, `postulantes-${v.puesto.replace(/[^\p{L}\p{N}]+/gu, '_')}.csv`)
+        this.exportandoId.set(null)
+        this.mostrarToast(`Descargando postulantes de "${v.puesto}"`)
+      },
+      error: () => this.exportandoId.set(null)   // el errorInterceptor ya avisa
     })
   }
 

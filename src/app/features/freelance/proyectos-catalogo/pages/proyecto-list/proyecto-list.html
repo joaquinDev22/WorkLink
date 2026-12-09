@@ -239,6 +239,8 @@
                   </span>
                 </div>
 
+                <div class="flex items-center gap-2.5 shrink-0">
+                <app-guardar-button tipo="proyectos" [itemId]="p.proyectoId" />
                 <a
                   [routerLink]="['/freelance/proyecto', p.uuid || p.proyectoId]"
                   class="btn-tactile-primary px-4 py-2.5 min-h-[44px] text-sm inline-flex items-center justify-center gap-1.5 shrink-0">
@@ -247,6 +249,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                   </svg>
                 </a>
+                </div>
               </div>
             </article>
           }
