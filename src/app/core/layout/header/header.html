@@ -31,6 +31,7 @@
                 <!-- Desktop Autenticado: Navbar + Switch de Rol + Avatar con Modal Flotante -->
                 <div class="flex items-center gap-4 lg:gap-6">
                     <app-navbar class="hidden md:flex"></app-navbar> 
+                    <app-campana-notificaciones />
                     
                     <!-- Contenedor del Avatar y Modal -->
                     <div class="relative inline-flex items-center">
@@ -246,7 +247,10 @@
         } @else {
             <!-- Móvil: La hamburguesa SOLO se muestra si el usuario está autenticado -->
             @if (auth.session()) {
+                <div class="flex items-center gap-3">
+                <app-campana-notificaciones />
                 <app-burger-menu class="relative z-50" [(isActivo)]="isMenuOpen"></app-burger-menu>
+                </div>
             }
         }
     </div>

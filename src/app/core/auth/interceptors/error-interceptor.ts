@@ -1,4 +1,4 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http'
+import { HttpContextToken, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http'
 import { inject } from '@angular/core'
 import { catchError, throwError } from 'rxjs'
 import { Auth } from '../services/auth'
@@ -6,6 +6,9 @@ import { Notificaciones } from '../../services/notificaciones'
 
 const SIN_CONEXION = 'No pudimos conectar con el servidor. Revisa tu conexión o intenta de nuevo en unos minutos.'
 const ERROR_SERVIDOR = 'Algo falló de nuestro lado. Inténtalo de nuevo en unos minutos.'
+
+// Consultas en segundo plano (p. ej. el contador de notificaciones, RF35): un fallo no debe mostrar un aviso cada 30 s
+export const SIN_AVISO_GLOBAL = new HttpContextToken<boolean>(() => false)
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(Auth)
@@ -39,7 +42,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       if (error.status === 401 && !esAuth) {
         auth.logout()
         notificaciones.mostrar('Tu sesión caducó. Inicia sesión de nuevo para continuar.', 'aviso')
-      } else if (!esAuth && !consultaSinDatos) {
+      } else if (!esAuth && !consultaSinDatos && !req.context.get(SIN_AVISO_GLOBAL)) {
         notificaciones.mostrar(mensaje)
       }
 

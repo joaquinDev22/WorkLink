@@ -9,6 +9,7 @@ import { BreakpointObserver } from '@angular/cdk/layout'
 import { Perfil } from '../../../features/perfiles/services/perfil'
 import { EmpresaService } from '../../../features/enterprise/empresa-perfil/services/empresa'
 import { Cliente } from '../../../features/freelance/cliente-dashboard/services/cliente'
+import { CampanaNotificaciones } from '../../../features/notificaciones/components/campana-notificaciones/campana-notificaciones'
 
 export interface HeaderModalLink {
   label: string
@@ -17,7 +18,7 @@ export interface HeaderModalLink {
 }
 
 @Component({
-  imports: [CommonModule, Navbar, RouterLink, BurgerMenu, Sidebar],
+  imports: [CommonModule, Navbar, RouterLink, BurgerMenu, Sidebar, CampanaNotificaciones],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',
